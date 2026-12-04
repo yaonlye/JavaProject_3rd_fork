@@ -13,6 +13,7 @@ public final class NavigationHelper {
         return switch (section) {
             case "dashboard" -> "⌂";
             case "members" -> "♙";
+            case "cards" -> "▣";
             case "plans" -> "◈";
             case "schedule" -> "📅";
             case "coaches" -> "♟";

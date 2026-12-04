@@ -132,10 +132,8 @@ public class MembersPage {
                         search.clear();
                         statusFilter.getSelectionModel().selectFirst();
                         refresh(masterList, table, memberId);
-                    } catch (IllegalStateException exception) {
-                        ctx.showError().accept(ctx.t("wizard.classFull"));
                     } catch (Exception exception) {
-                        ctx.showError().accept(ctx.t("error.save") + "\n" + exception.getMessage());
+                        ctx.showError().accept(MemberDetailPanel.saveProblem(ctx, exception, "error.save"));
                     }
                 });
             } catch (SQLException exception) {

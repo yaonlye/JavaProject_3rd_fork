@@ -2,8 +2,10 @@ package com.gym.system.controller;
 
 import com.gym.system.dao.GymDataAccess;
 import com.gym.system.dao.GymRepository;
+import com.gym.system.controller.helper.CardDocumentFactory;
 import com.gym.system.controller.helper.DocumentFactory;
 import com.gym.system.util.AppearanceSettings;
+import com.gym.system.util.CardDesignStore;
 import com.gym.system.util.ImageFiles;
 import com.gym.system.util.PrintService;
 import com.gym.system.util.QrCodeService;
@@ -46,7 +48,9 @@ public final class PrintController {
 
     public void showMemberCard(GymRepository.MemberRow member) {
         try {
-            Image image = ImageFiles.render(documents().memberCard(member), DocumentFactory.SCALE);
+            CardDesignStore store = new CardDesignStore();
+            CardDocumentFactory cards = new CardDocumentFactory(translate, arabic.getAsBoolean(), store.load(), store);
+            Image image = ImageFiles.render(cards.memberCard(member), CardDocumentFactory.SCALE);
             DocumentPreview.show(text("card.dialogTitle"), image,
                     "member-card-" + QrCodeService.memberCode(member.id()), darkMode(), arabic.getAsBoolean(),
                     translate, showError);

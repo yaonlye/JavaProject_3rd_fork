@@ -5,7 +5,10 @@ import javafx.geometry.NodeOrientation;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.ColorPicker;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.HBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -19,6 +22,8 @@ public final class DashboardController {
     public record NavigationItem(String section, String label, String icon) {}
 
     private static final double WIDE_LAYOUT_WIDTH = 1100;
+    /** Curated accent palette: orange (default), blue, teal, violet, rose. */
+    private static final String[] ACCENT_PALETTE = {"#F47721", "#2563EB", "#0D9488", "#7C3AED", "#E11D48"};
 
     @FXML private BorderPane root;
     @FXML private VBox navigation;
@@ -34,7 +39,7 @@ public final class DashboardController {
     @FXML private Button themeButton;
     @FXML private Button logoutButton;
     @FXML private Label accentLabel;
-    @FXML private ColorPicker accentPicker;
+    @FXML private HBox accentSwatches;
 
     private final List<Button> navigationButtons = new ArrayList<>();
 
@@ -63,13 +68,9 @@ public final class DashboardController {
             accentLabel.setVisible(wide);
             accentLabel.setManaged(wide);
         });
-        accentPicker.setAccessibleText(accent);
-        accentPicker.setValue(Color.web(accentColor));
+        buildAccentSwatches(accent, accentColor, onAccent);
         languageButton.setOnAction(event -> onLanguage.run());
         themeButton.setOnAction(event -> onTheme.accept(!darkMode));
-        accentPicker.valueProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) onAccent.accept(newValue);
-        });
         logoutButton.setOnAction(event -> onLogout.run());
         navigation.getChildren().clear();
         navigationButtons.clear();
@@ -83,6 +84,30 @@ public final class DashboardController {
             button.setOnAction(event -> onNavigate.accept(item.section()));
             navigation.getChildren().add(button);
             navigationButtons.add(button);
+        }
+    }
+
+    private void buildAccentSwatches(String accentName, String currentHex, Consumer<Color> onAccent) {
+        accentSwatches.getChildren().clear();
+        accentSwatches.setAccessibleText(accentName);
+        ToggleGroup group = new ToggleGroup();
+        for (String hex : ACCENT_PALETTE) {
+            ToggleButton swatch = new ToggleButton();
+            swatch.getStyleClass().add("accent-swatch");
+            swatch.setStyle("-swatch-color: " + hex + ";");
+            swatch.setToggleGroup(group);
+            swatch.setFocusTraversable(true);
+            swatch.setAccessibleText(accentName + " " + hex);
+            swatch.setTooltip(new Tooltip(accentName));
+            swatch.setSelected(hex.equalsIgnoreCase(currentHex));
+            swatch.setOnAction(event -> {
+                if (swatch.isSelected()) {
+                    onAccent.accept(Color.web(hex));
+                } else {
+                    swatch.setSelected(true); // keep one swatch always selected
+                }
+            });
+            accentSwatches.getChildren().add(swatch);
         }
     }
 

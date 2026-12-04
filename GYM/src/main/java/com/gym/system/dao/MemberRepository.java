@@ -208,8 +208,14 @@ final class MemberRepository implements MemberDAO {
                     attendance.setInt(1, id);
                     attendance.executeUpdate();
                 }
-                // Payments are intentionally retained; their member/subscription references
-                // are configured with ON DELETE SET NULL in the original schema.
+                // Unpaid (PENDING) payments of this member are removed: after the delete they could
+                // never be confirmed. Paid payments are intentionally retained for the accounts; their
+                // member/subscription references are configured with ON DELETE SET NULL.
+                try (PreparedStatement pending = connection.prepareStatement(
+                        "DELETE FROM payments WHERE member_id = ? AND status = 'PENDING'")) {
+                    pending.setInt(1, id);
+                    pending.executeUpdate();
+                }
                 try (PreparedStatement subscriptions = connection.prepareStatement(
                         "DELETE FROM subscriptions WHERE member_id = ?")) {
                     subscriptions.setInt(1, id);

@@ -74,6 +74,14 @@ public final class MemberDetailPanel {
         return message + " • " + ctx.t("subscription.end") + ": " + result.endDate();
     }
 
+    /** The message for a failed save: "class full" only when that is really the cause. */
+    public static String saveProblem(PageContext ctx, Exception exception, String fallbackKey) {
+        if (exception instanceof IllegalStateException && "CLASS_FULL".equals(exception.getMessage())) {
+            return ctx.t("wizard.classFull");
+        }
+        return ctx.t(fallbackKey) + "\n" + exception.getMessage();
+    }
+
     public static String checkInProblem(PageContext ctx, Exception exception) {
         if (exception instanceof IllegalArgumentException) {
             return ctx.t("attendance.qrInvalid");
@@ -203,10 +211,8 @@ public final class MemberDetailPanel {
                             subscriptionService.changeClass(member.subscriptionId(), edit.classId());
                         }
                         onChanged.accept(member.id());
-                    } catch (IllegalStateException exception) {
-                        ctx.showError().accept(ctx.t("wizard.classFull"));
                     } catch (Exception exception) {
-                        ctx.showError().accept(ctx.t("error.save") + "\n" + exception.getMessage());
+                        ctx.showError().accept(saveProblem(ctx, exception, "error.save"));
                     }
                 });
             } catch (SQLException exception) {
@@ -236,10 +242,8 @@ public final class MemberDetailPanel {
                     try {
                         subscriptionService.addSubscription(renewal.subscription(), renewal.paidNow());
                         onChanged.accept(member.id());
-                    } catch (IllegalStateException exception) {
-                        ctx.showError().accept(ctx.t("wizard.classFull"));
                     } catch (Exception exception) {
-                        ctx.showError().accept(ctx.t("error.subscription") + "\n" + exception.getMessage());
+                        ctx.showError().accept(saveProblem(ctx, exception, "error.subscription"));
                     }
                 });
             } catch (SQLException exception) {

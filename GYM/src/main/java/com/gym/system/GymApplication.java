@@ -41,7 +41,7 @@ import java.util.Optional;
 
 public class GymApplication extends Application {
     private static final String[] SECTIONS = {
-            "dashboard", "members", "plans", "schedule",
+            "dashboard", "members", "cards", "plans", "schedule",
             "coaches", "activities", "finance", "team"
     };
 
@@ -225,6 +225,7 @@ public class GymApplication extends Application {
             page = switch (section) {
                 case "members" -> new MembersPage(memberService, subscriptionService, attendanceService, ctx,
                         openAdd).render();
+                case "cards" -> new CardsPage(memberService, ctx).render();
                 case "plans" -> new PlansPage(planService, ctx).render();
                 case "schedule" -> new SchedulePage(scheduleService, ctx).render();
                 case "coaches" -> new CoachesPage(coachService, ctx).render();

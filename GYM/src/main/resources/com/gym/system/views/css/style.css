@@ -642,11 +642,51 @@
     -fx-border-width: 1px 0 0 0;
 }
 
-.accent-picker {
-    -fx-background-color: transparent;
+/* Accent swatches (top bar): small pill holding a curated set of round colour dots */
+.accent-swatches {
+    -fx-padding: 4px 6px 4px 6px;
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 999px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+}
+
+.toggle-button.accent-swatch {
+    -swatch-color: #f47721;
+    -fx-background-color: -swatch-color;
+    -fx-background-insets: 4px;
+    -fx-background-radius: 999px;
     -fx-border-color: transparent;
-    -fx-padding: 2px;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-pref-width: 26px;
+    -fx-pref-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+    -fx-padding: 0;
     -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.toggle-button.accent-swatch:hover {
+    -fx-border-color: #cbd5e1;
+}
+
+.toggle-button.accent-swatch:selected,
+.toggle-button.accent-swatch:selected:hover {
+    -fx-border-color: -swatch-color;
+}
+
+.toggle-button.accent-swatch:focused {
+    -fx-border-color: #94a3b8;
+}
+
+.toggle-button.accent-swatch:selected:focused {
+    -fx-border-color: -swatch-color;
 }
 
 /* --------------------------------------------------------------------------
@@ -1144,6 +1184,22 @@
 .root.dark-theme .page-subtitle,
 .root.dark-theme .muted-label {
     -fx-text-fill: #94a3b8;
+}
+
+.root.dark-theme .accent-swatches {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.root.dark-theme .toggle-button.accent-swatch:hover,
+.root.dark-theme .toggle-button.accent-swatch:focused {
+    -fx-border-color: #64748b;
+}
+
+.root.dark-theme .toggle-button.accent-swatch:selected,
+.root.dark-theme .toggle-button.accent-swatch:selected:hover,
+.root.dark-theme .toggle-button.accent-swatch:selected:focused {
+    -fx-border-color: -swatch-color;
 }
 
 .root.dark-theme .metric-card,
